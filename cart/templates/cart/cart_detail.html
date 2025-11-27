@@ -1,0 +1,14 @@
+<h1>Your Cart</h1>
+
+<ul>
+  {% for item in cart %}
+      <li>
+          {{ item.product.name }} — {{ item.quantity }} × {{ item.product.price }}
+          <a href="{% url 'cart:cart_remove' item.product.id %}">Remove</a>
+      </li>
+  {% endfor %}
+</ul>
+
+<p>Total: ₹{{ cart.get_total_price }}</p>
+
+<a href="{% url 'orders:order_create' %}">Checkout</a>
