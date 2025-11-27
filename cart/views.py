@@ -20,4 +20,4 @@ def cart_remove(request, product_id):
 
 def cart_detail(request):
     cart = Cart.objects.get_cart(request)
-    return render(request, 'cart/detail.html', {'cart': cart})
+    return render(request, 'templates/Cart_detail.html', {'cart': cart})

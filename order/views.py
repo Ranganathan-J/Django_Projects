@@ -1,6 +1,6 @@
 from django.shortcuts import render, redirect
 from .models import Order, OrderItem
-from .forms import OrderCreateForm
+from .form import OrderCreateForm
 from cart.cart import Cart
 
 # Create your views here.
@@ -21,7 +21,7 @@ def order_create(request):
             return redirect('order:order_success', order_id=order.id)
     else:
         form = OrderCreateForm()
-    return render(request, 'order/order/create.html', {'cart': cart, 'form': form})
+    return render(request, 'order/templates/create_order.html', {'cart': cart, 'form': form})
 
 
 
